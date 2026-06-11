@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CogniFlow AI | Web Assistant</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i class="fa-solid fa-microchip"></i> <span>CogniFlow AI</span>
+          </div>
+          <button class="new-chat-btn" id="new-chat-btn">
+            <i class="fa-solid fa-rotate-right"></i> Reset System
+          </button>
+        </div>
+
+        <div class="sidebar-menu">
+          <p class="menu-label">AI Modes</p>
+          <ul class="history-list">
+            <li class="active" id="mode-chat">
+              <i class="fa-regular fa-comment"></i> Text Copilot
+            </li>
+            <li id="mode-aura" style="color: #a855f7; font-weight: 600">
+              <i class="fa-solid fa-wave-square"></i> Aura Voice Engine
+            </li>
+          </ul>
+
+          <p class="menu-label">Automations</p>
+          <ul class="integration-list">
+            <li onclick="autoFillCommand('Buka YouTube')">
+              <i class="fa-brands fa-youtube" style="color: #ef4444"></i> Open
+              YouTube
+            </li>
+            <li onclick="autoFillCommand('Buka Spotify')">
+              <i class="fa-brands fa-spotify" style="color: #10b981"></i> Open
+              Spotify
+            </li>
+            <li>
+              <i class="fa-solid fa-shield-halved" style="color: #3b82f6"></i>
+              Core API Linked
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <div class="avatar">N</div>
+            <div class="user-info">
+              <h4>Developer Mode</h4>
+              <p>Status: Online</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <div class="agent-status">
+            <h3 id="header-title">CogniFlow Core v2.6</h3>
+            <div class="indicator">
+              <span class="dot"></span> Neural Engine Connected
+            </div>
+          </div>
+        </header>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="welcome-screen" id="welcome-screen">
+            <div class="welcome-icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h2>How can I assist your workflow today?</h2>
+            <p>Ask me anything. I am powered by Google Gemini API.</p>
+          </div>
+        </div>
+
+        <div class="aura-interface" id="aura-interface" style="display: none">
+          <div class="aura-container" id="aura-trigger">
+            <div class="aura-ring ring-1"></div>
+            <div class="aura-ring ring-2"></div>
+            <div class="aura-orb" id="aura-orb">
+              <i class="fa-solid fa-microphone-lines"></i>
+            </div>
+          </div>
+          <h2 id="aura-status">Aura is Standby</h2>
+          <p id="aura-subtitle">Click the orb to start speaking</p>
+        </div>
+
+        <footer class="chat-footer" id="chat-footer">
+          <div class="input-container">
+            <button class="action-btn" id="mic-btn" title="Voice Command">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+            <input
+              type="text"
+              id="user-input"
+              placeholder="Message CogniFlow AI..."
+              autocomplete="off"
+            />
+            <button class="send-btn" id="send-btn">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="footer-note">
+            CogniFlow Engine v2.6 • Neural Network Active
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
